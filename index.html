@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Evolution Lab | Evolution Strategies</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0B1120;
+    color: #F8FAFC;
+    line-height: 1.6;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #253047;
+}
+
+.logo {
+    color: #38BDF8;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.nav-label {
+    color: #94A3B8;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 90px 24px;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #172544 0%,
+        #0B1120 70%
+    );
+}
+
+.tag {
+    color: #38BDF8;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.15;
+    margin: 24px auto;
+    max-width: 850px;
+}
+
+.hero p {
+    color: #94A3B8;
+    max-width: 650px;
+    margin: 0 auto 32px;
+    font-size: 17px;
+}
+
+.start-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #38BDF8;
+    color: #0B1120;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: #7DD3FC;
+    transform: translateY(-3px);
+}
+
+.modules {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 24px 80px;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-desc {
+    color: #94A3B8;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: #151E30;
+    border: 1px solid #29354D;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    animation: appear 0.8s ease both;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 35px #00000040;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.learn {
+    --accent: #38BDF8;
+}
+
+.explore {
+    --accent: #A78BFA;
+}
+
+.challenge {
+    --accent: #4ADE80;
+}
+
+.icon {
+    width: 64px;
+    height: 64px;
+    color: var(--accent);
+    margin-bottom: 25px;
+}
+
+.number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin: 10px 0 4px;
+}
+
+.card h3 {
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.card p {
+    color: #94A3B8;
+    margin: 18px 0 28px;
+    flex-grow: 1;
+}
+
+.module-btn {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.module-btn:hover {
+    background: var(--accent);
+    color: #0B1120;
+}
+
+.status {
+    color: #94A3B8;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+footer {
+    padding: 28px 20px;
+    border-top: 1px solid #253047;
+    text-align: center;
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+        min-height: auto;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modules {
+        padding: 35px 20px 50px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .tag {
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* Animated scientific background */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #38BDF8 1px, transparent 2px),
+        radial-gradient(circle, #A78BFA 1px, transparent 2px);
+    background-size: 65px 65px, 95px 95px;
+    opacity: 0.15;
+    animation: particles 25s linear infinite;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes particles {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: 130px -130px, -190px -190px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">◇ EVOLUTION LAB</div>
+    <div class="nav-label">SELF-PACED LEARNING</div>
+</nav>
+
+<section class="hero">
+    <div class="tag">EVOLUTIONARY COMPUTATION</div>
+
+    <h1>Explore Evolution Strategies</h1>
+
+    <p>
+        Learn the concepts, explore how evolution finds
+        better solutions, and test your understanding
+        at your own pace.
+    </p>
+
+    <a href="#modules" class="start-btn">
+        Start Learning ↓
+    </a>
+</section>
+
+<section class="modules" id="modules">
+
+    <h2 class="section-title">Learning Modules</h2>
+
+    <p class="section-desc">
+        Follow these three steps to complete your learning journey.
+    </p>
+
+    <div class="grid">
+
+        <!-- MODULE 1 -->
+        <article class="card learn">
+
+            <svg class="icon" viewBox="0 0 64 64"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5">
+                <circle cx="32" cy="32" r="27"/>
+                <path d="M26 19 L45 32 L26 45 Z"/>
+            </svg>
+
+            <span class="number">MODULE 01</span>
+
+            <h2>Learn</h2>
+            <h3>Learning Video</h3>
+
+            <p>
+                Understand Evolution Strategies through
+                theory and step-by-step calculations.
+            </p>
+
+            <button class="module-btn"
+                    onclick="openModule('video')">
+                Watch Video →
+            </button>
+
+            <div class="status" id="video-status"></div>
+
+        </article>
+
+        <!-- MODULE 2 -->
+        <article class="card explore">
+
+            <svg class="icon" viewBox="0 0 64 64"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5">
+                <path d="M8 8 V56 H58"/>
+                <path d="M12 16 Q32 78 54 16"/>
+                <circle cx="33" cy="47" r="4"
+                        fill="currentColor"/>
+            </svg>
+
+            <span class="number">MODULE 02</span>
+
+            <h2>Explore</h2>
+            <h3>Interactive Simulation</h3>
+
+            <p>
+                Generate mutations, observe fitness changes
+                and find the optimum solution.
+            </p>
+
+            <button class="module-btn"
+                    onclick="openModule('simulation')">
+                Start Simulation →
+            </button>
+
+            <div class="status" id="simulation-status"></div>
+
+        </article>
+
+        <!-- MODULE 3 -->
+        <article class="card challenge">
+
+            <svg class="icon" viewBox="0 0 64 64"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5">
+                <path d="M19 8 H45 V25
+                         Q45 40 32 42
+                         Q19 40 19 25 Z"/>
+                <path d="M19 14 H8 V23
+                         Q8 32 20 32"/>
+                <path d="M45 14 H56 V23
+                         Q56 32 44 32"/>
+                <path d="M32 42 V54 M19 56 H45"/>
+            </svg>
+
+            <span class="number">MODULE 03</span>
+
+            <h2>Challenge</h2>
+            <h3>Knowledge Quiz</h3>
+
+            <p>
+                Test your understanding of Evolution
+                Strategies with an interactive Kahoot quiz.
+            </p>
+
+            <button class="module-btn"
+                    onclick="openModule('quiz')">
+                Start Quiz →
+            </button>
+
+            <div class="status" id="quiz-status"></div>
+
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    Evolution Strategies | Self-Paced Learning Module
+    <br>
+    Evolutionary Computation
+</footer>
+
+<script>
+
+// INSERT YOUR LINKS HERE LATER
+
+const VIDEO_LINK = "";
+const SIMULATION_LINK = "";
+const QUIZ_LINK = "";
+
+const links = {
+    video: VIDEO_LINK,
+    simulation: SIMULATION_LINK,
+    quiz: QUIZ_LINK
+};
+
+function openModule(module) {
+    const link = links[module];
+
+    if (!link) {
+        alert("This learning module is coming soon!");
+        return;
+    }
+
+    window.open(link, "_blank", "noopener,noreferrer");
+}
+
+Object.keys(links).forEach(function(module) {
+    document.getElementById(module + "-status").textContent =
+        links[module] ? "Ready to explore" : "Coming Soon";
+});
+
+</script>
+
+</body>
+</html>
